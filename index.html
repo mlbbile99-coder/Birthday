@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loopy Background Elements -->
+    <div class="loopy-bg">
+        <div class="loop loop1"></div>
+        <div class="loop loop2"></div>
+        <div class="loop loop3"></div>
+        <div class="loop loop4"></div>
+        <div class="loop loop5"></div>
+        <div class="spiral spiral1"></div>
+        <div class="spiral spiral2"></div>
+        <div class="spiral spiral3"></div>
+    </div>
+
+    <!-- Section 1: Birthday Greeting -->
+    <section id="greeting" class="section active">
+        <div class="container">
+            <div class="loopy-circles">
+                <div class="loopy-circle circle1"></div>
+                <div class="loopy-circle circle2"></div>
+                <div class="loopy-circle circle3"></div>
+                <div class="loopy-circle circle4"></div>
+            </div>
+            <h1 class="title loopy-text">Happy Birthday!</h1>
+            <p class="subtitle">Ciee Tambah Tua</p>
+            <div class="confetti"></div>
+            <button class="next-btn loopy-btn" onclick="nextSection('love')">
+                <span class="btn-loop"></span>
+                Next →
+            </button>
+        </div>
+    </section>
+
+    <!-- Section 1.5: Love Question -->
+    <section id="love" class="section">
+        <div class="container">
+            <div class="love-content loopy-paper">
+                <p class="love-question loopy-text">Kamu sayang aku atau tidak? 💕</p>
+                <div class="love-buttons">
+                    <button class="next-btn loopy-btn" onclick="handleLoveAnswer(true)">
+                        <span class="btn-loop"></span>
+                        Sayang Dong!
+                    </button>
+                    <button class="back-btn loopy-btn love-no-btn" id="noButton"
+                        onmouseover="handleLoveAnswer(false)" onclick="handleLoveAnswer(false)">
+                        <span class="btn-loop"></span>
+                        Nggak Sayang
+                    </button>
+                </div>
+                <p class="love-message" id="loveMessage"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Letter -->
+    <section id="letter" class="section">
+        <div class="container">
+            <div class="loopy-decor">
+                <div class="rotating-ring ring1"></div>
+                <div class="rotating-ring ring2"></div>
+            </div>
+            <h2 class="section-title loopy-text">Letter for You 💌</h2>
+            <div class="letter-container">
+                <div class="letter" id="letterEnvelope" onclick="openLetter()">
+                    <div class="envelope loopy-envelope">
+                        <div class="envelope-loop"></div>
+                        <div class="envelope-flap"></div>
+                        <div class="letter-inside">
+                            <div class="letter-icon">💌</div>
+                        </div>
+                        <div class="envelope-body">
+                            <p class="envelope-text">Click to Open</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="letter-content" id="letterContent" style="display: none;">
+                    <div class="letter-paper loopy-paper">
+                        <div class="paper-loops">
+                            <div class="paper-loop"></div>
+                            <div class="paper-loop"></div>
+                        </div>
+                        <h3>Dear You,</h3>
+                        <p>Di hari spesial ini, aku ingin mengucapkan:</p>
+                        <p class="highlight">Happy Birthday Sayang! 🎂</p>
+                        <p>Semoga dengan panjangnya umur kamu, kamu selalu diberikan kesehatan, kebahagiaan, dan semoga semua yang kamu inginkan tercapai. Aamiiinn</p>
+                        <p class="signature">With Love ❤️</p>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="back-btn loopy-btn" onclick="prevSection('love')">
+                            <span class="btn-loop"></span>
+                            ← Back
+                        </button>
+                        <button class="next-btn loopy-btn" onclick="nextSection('photo')">
+                            <span class="btn-loop"></span>
+                            Next →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Photo with Birthday Hat -->
+    <section id="photo" class="section">
+        <div class="container">
+            <div class="loopy-decor">
+                <div class="rotating-ring ring1"></div>
+                <div class="rotating-ring ring2"></div>
+                <div class="rotating-ring ring3"></div>
+            </div>
+            <h2 class="section-title loopy-text">Your Special Moment 📸</h2>
+            <!-- Banyak Loopy Kecil yang Berjoget -->
+            <!-- Menggunakan file animasi loopy yang Anda berikan -->
+            <div class="loopy-dancers-container" id="loopyDancers"></div>
+            <div class="photo-section-wrapper">
+                <div class="photos-grid">
+                <div class="photo-item" onclick="openPhotoModal(0)">
+                    <div class="photo-frame">
+                        <div class="loopy-stars">
+                            <div class="loopy-star star1">⭐</div>
+                            <div class="loopy-star star2">⭐</div>
+                            <div class="loopy-star star3">⭐</div>
+                        </div>
+                        <img src="photo1.jpg" alt="Photo 1" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-family=%22Arial%22 font-size=%2216%22%3EPhoto 1%3C/text%3E%3C/svg%3E'">
+                        <div class="birthday-hat">
+                            <div class="hat-top"></div>
+                            <div class="hat-base"></div>
+                            <div class="hat-pom"></div>
+                        </div>
+                    </div>
+                    <p class="photo-title">Moment 1</p>
+                </div>
+                <div class="photo-item" onclick="openPhotoModal(1)">
+                    <div class="photo-frame">
+                        <div class="doraemon-stars">
+                            <div class="doraemon-star star1">⭐</div>
+                            <div class="doraemon-star star2">⭐</div>
+                            <div class="doraemon-star star3">⭐</div>
+                        </div>
+                        <img src="photo2.jpg" alt="Photo 2" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-family=%22Arial%22 font-size=%2216%22%3EPhoto 2%3C/text%3E%3C/svg%3E'">
+                        <div class="birthday-hat">
+                            <div class="hat-top"></div>
+                            <div class="hat-base"></div>
+                            <div class="hat-pom"></div>
+                        </div>
+                    </div>
+                    <p class="photo-title">Moment 2</p>
+                </div>
+                <div class="photo-item" onclick="openPhotoModal(2)">
+                    <div class="photo-frame">
+                        <div class="doraemon-stars">
+                            <div class="doraemon-star star1">⭐</div>
+                            <div class="doraemon-star star2">⭐</div>
+                            <div class="doraemon-star star3">⭐</div>
+                        </div>
+                        <img src="photo3.jpg" alt="Photo 3" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-family=%22Arial%22 font-size=%2216%22%3EPhoto 3%3C/text%3E%3C/svg%3E'">
+                        <div class="birthday-hat">
+                            <div class="hat-top"></div>
+                            <div class="hat-base"></div>
+                            <div class="hat-pom"></div>
+                        </div>
+                    </div>
+                    <p class="photo-title">Moment 3</p>
+                </div>
+                <div class="photo-item" onclick="openPhotoModal(3)">
+                    <div class="photo-frame">
+                        <div class="doraemon-stars">
+                            <div class="doraemon-star star1">⭐</div>
+                            <div class="doraemon-star star2">⭐</div>
+                            <div class="doraemon-star star3">⭐</div>
+                        </div>
+                        <img src="photo4.jpg" alt="Photo 4" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-family=%22Arial%22 font-size=%2216%22%3EPhoto 4%3C/text%3E%3C/svg%3E'">
+                        <div class="birthday-hat">
+                            <div class="hat-top"></div>
+                            <div class="hat-base"></div>
+                            <div class="hat-pom"></div>
+                        </div>
+                    </div>
+                    <p class="photo-title">Moment 4</p>
+                </div>
+                </div>
+            </div>
+            
+            <!-- Photo Modal -->
+            <div id="photoModal" class="photo-modal">
+                <div class="modal-content loopy-paper">
+                    <span class="close-modal" onclick="closePhotoModal()">&times;</span>
+                    <div class="modal-photo-container">
+                        <img id="modalPhoto" src="" alt="Photo">
+                        <div class="birthday-hat">
+                            <div class="hat-top"></div>
+                            <div class="hat-base"></div>
+                            <div class="hat-pom"></div>
+                        </div>
+                    </div>
+                    <div class="modal-description">
+                        <h3 id="modalTitle"></h3>
+                        <p id="modalDesc"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="back-btn loopy-btn" onclick="prevSection('letter')">
+                    <span class="btn-loop"></span>
+                    ← Back
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audio Player untuk Lagu Happy Birthday -->
+    <div class="audio-player">
+        <audio id="birthdayAudio" loop>
+            <source src="happy-birthday.mp3" type="audio/mpeg">
+            <source src="happy-birthday.ogg" type="audio/ogg">
+            <source src="happy-birthday.wav" type="audio/wav">
+            Your browser does not support the audio element.
+        </audio>
+        <button class="audio-toggle-btn" id="audioToggle" onclick="toggleAudio()">
+            <span class="audio-icon">🎵</span>
+            <span class="audio-text">Play Music</span>
+        </button>
+        <div class="audio-controls">
+            <input type="range" id="volumeControl" min="0" max="100" value="50" oninput="setVolume(this.value)">
+            <span class="volume-icon">🔊</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
